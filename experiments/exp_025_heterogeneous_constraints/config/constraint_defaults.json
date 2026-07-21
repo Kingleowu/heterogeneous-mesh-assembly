@@ -1,0 +1,21 @@
+{
+  "global": {
+    "deterministic_seed": 25025,
+    "unit": "m",
+    "sdf_enabled_default": false
+  },
+  "normalized_parameters": {
+    "transition_length_over_local_diameter": [
+      0.6,
+      2.0
+    ],
+    "insertion_depth_over_branch_base_diameter": [
+      0.1,
+      0.5
+    ],
+    "clearance_over_pot_inner_diameter": 0.03,
+    "contact_tolerance_over_root_diameter": 0.05,
+    "section_sampling_interval_over_centerline_length": 0.025,
+    "deformation_band_width_over_interface_diameter": 1.2
+  }
+}

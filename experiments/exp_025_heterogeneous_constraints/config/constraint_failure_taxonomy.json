@@ -1,0 +1,48 @@
+{
+  "failure_classes": [
+    "unresolved_units",
+    "invalid_component_topology",
+    "semantic_fragmentation",
+    "missing_feature",
+    "low_confidence_section",
+    "incompatible_section_shapes",
+    "excessive_scale_change",
+    "transform_failure",
+    "contact_failure",
+    "containment_failure",
+    "visible_gap",
+    "excessive_penetration",
+    "self_intersection",
+    "frozen_region_violation",
+    "visual_seam_failure",
+    "collision_failure",
+    "face_budget_failure"
+  ],
+  "repair_routing": {
+    "roots_to_trunk": [
+      "retry_section_window",
+      "bounded_threshold_relaxation",
+      "winding_shift_optimization",
+      "rigid_uniform_scale",
+      "short_loft",
+      "narrow_band",
+      "local_implicit_patch_disabled_by_default",
+      "stop_and_report"
+    ],
+    "soil_to_roots": [
+      "retry_contact_band",
+      "bounded_yaw_search",
+      "bounded_vertical_offset",
+      "soil_local_depression",
+      "stop_and_report"
+    ],
+    "pot_to_soil": [
+      "retry_rim_region",
+      "bounded_scale_reduce",
+      "center_offset_search",
+      "vertical_offset",
+      "stop_and_report"
+    ]
+  },
+  "global_sdf_escalation": "forbidden unless explicitly enabled in a future phase"
+}

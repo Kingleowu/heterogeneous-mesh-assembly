@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-07-21T08:43:11",
+  "file_count": 86,
+  "total_size_bytes": 186337,
+  "secret_privacy_findings": [],
+  "high_severity_count": 0,
+  "invalid_json": [],
+  "large_files": [],
+  "forbidden_path_files": [],
+  "raw_mesh_files": [],
+  "github_actions_yaml": {
+    "available": true,
+    "valid": true,
+    "error": null
+  },
+  "apache_license_exists": true,
+  "citation_exists": true,
+  "readiness_status": "ready_to_initialize_git",
+  "readme_exists": true
+}

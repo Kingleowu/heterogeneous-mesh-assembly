@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-07-21T08:07:51",
+  "findings": [],
+  "oversized_files": [],
+  "invalid_json": [],
+  "broken_links": [],
+  "high_severity_count": 0,
+  "tests": {
+    "command": "python -m pytest -q",
+    "returncode": 0,
+    "stdout_tail": "............                                                             [100%]\n12 passed in 1.09s\n",
+    "stderr_tail": ""
+  },
+  "compileall": {
+    "command": "python -m compileall src scripts tests",
+    "returncode": 0,
+    "stdout_tail": "Listing 'src'...\nListing 'src\\\\hybrid_articraft'...\nCompiling 'src\\\\hybrid_articraft\\\\__main__.py'...\nListing 'src\\\\hybrid_articraft\\\\articulation'...\nCompiling 'src\\\\hybrid_articraft\\\\articulation\\\\__init__.py'...\nCompiling 'src\\\\hybrid_articraft\\\\articulation\\\\urdf.py'...\nListing 'src\\\\hybrid_articraft\\\\backends'...\nCompiling 'src\\\\hybrid_articraft\\\\backends\\\\__init__.py'...\nCompiling 'src\\\\hybrid_articraft\\\\backends\\\\offline.py'...\nListing 'src\\\\hybrid_articraft\\\\geometry'...\nCompiling 'src\\\\hybrid_articraft\\\\geometry\\\\corridor.py'...\nCompiling 'src\\\\hybrid_articraft\\\\geometry\\\\curve_sweep.py'...\nCompiling 'src\\\\hybrid_articraft\\\\geometry\\\\diagnostics.py'...\nCompiling 'src\\\\hybrid_articraft\\\\geometry\\\\interface_validation.py'...\nCompiling 'src\\\\hybrid_articraft\\\\geometry\\\\local_deformation.py'...\nCompiling 'src\\\\hybrid_articraft\\\\geometry\\\\local_implicit_fusion.py'...\nCompiling 'src\\\\hybrid_articraft\\\\geometry\\\\mesh_io.py'...\nCompiling 'src\\\\hybrid_articraft\\\\geometry\\\\organic_surface.py'...\nCompiling 'src\\\\hybrid_articraft\\\\geometry\\\\procedural_crown.py'...\nCompiling 'src\\\\hybrid_articraft\\\\geometry\\\\root_anchor_generator.py'...\nCompiling 'src\\\\hybrid_articraft\\\\geometry\\\\roots_validation.py'...\nListing 'src\\\\hybrid_articraft\\\\integrations'...\nCompiling 'src\\\\hybrid_articraft\\\\integrations\\\\__init__.py'...\nCompiling 'src\\\\hybrid_articraft\\\\integrations\\\\articraft_writeback.py'...\nCompiling 'src\\\\hybrid_articraft\\\\repository_health.py'...\nListing 'src\\\\hybrid_articraft\\\\schemas'...\nCompiling 'src\\\\hybrid_articraft\\\\schemas\\\\__init__.py'...\nCompiling 'src\\\\hybrid_articraft\\\\sdk.py'...\nListing 'src\\\\hybrid_articraft\\\\validation'...\nCompiling 'src\\\\hybrid_articraft\\\\validation\\\\__init__.py'...\nCompiling 'src\\\\hybrid_articraft\\\\validation\\\\metrics.py'...\nListing 'scripts'...\nCompiling 'scripts\\\\check_repository_health.py'...\nListing 'tests'...\nCompiling 'tests\\\\conftest.py'...\nListing 'tests\\\\fixtures'...\nCompiling 'tests\\\\test_public_repository.py'...\nListing 'tests\\\\unit'...\nCompiling 'tests\\\\unit\\\\test_optional_dependencies.py'...\nCompiling 'tests\\\\unit\\\\test_ring_utilities.py'...\n",
+    "stderr_tail": ""
+  },
+  "health": {
+    "command": "python scripts/check_repository_health.py",
+    "returncode": 0,
+    "stdout_tail": "{\n  \"core_status\": \"passed\",\n  \"output\": \"reports/repository_health_current.json\"\n}\n",
+    "stderr_tail": ""
+  },
+  "publication_readiness": "ready_to_initialize_git"
+}

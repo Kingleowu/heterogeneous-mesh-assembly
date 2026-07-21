@@ -1,0 +1,11 @@
+{
+  "status": "partial",
+  "phase1": "completed",
+  "phase2a": "partial",
+  "pot": "constraint-working preparation succeeded",
+  "soil": "constraint-working preparation succeeded",
+  "roots": "blocked",
+  "trunk": "blocked",
+  "final_assembly_complete": false,
+  "raw_meshes_included": false
+}

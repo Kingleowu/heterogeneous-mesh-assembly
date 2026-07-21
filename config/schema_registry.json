@@ -1,0 +1,28 @@
+{
+  "schemas": [
+    {
+      "path": "experiments/exp_025_heterogeneous_mesh_constraint_optimization/config/heterogeneous_interface_schema.json",
+      "purpose": "constraint interface schema",
+      "version": "0.1.0",
+      "producer": "EXP025",
+      "consumer": "future Constraint Router",
+      "current_status": "active"
+    },
+    {
+      "path": "experiments/exp_025_heterogeneous_mesh_constraint_optimization/config/component_topology_policy.json",
+      "purpose": "topology policy",
+      "version": "0.1.0",
+      "producer": "EXP025",
+      "consumer": "Phase 2A",
+      "current_status": "active"
+    },
+    {
+      "path": "experiments/exp_025_heterogeneous_mesh_constraint_optimization/config/constraint_defaults.json",
+      "purpose": "normalized defaults",
+      "version": "0.1.0",
+      "producer": "EXP025",
+      "consumer": "future solvers",
+      "current_status": "draft"
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "schema_version": "0.1.0",
+  "result_schema": {
+    "interface_id": "...",
+    "constraint_family": "...",
+    "source_feature": {},
+    "target_feature": {},
+    "initial_transform": {},
+    "optimized_transform": {},
+    "local_deformation": {},
+    "metrics_before": {},
+    "metrics_after": {},
+    "solver_status": "...",
+    "validation_status": "...",
+    "fallback_used": false,
+    "artifacts": [],
+    "limitations": []
+  },
+  "interfaces": [
+    {
+      "interface_id": "pot_to_soil",
+      "source_component": "pot",
+      "target_component": "soil",
+      "semantic_relation": "contains/supports",
+      "constraint_family": "containment_plane",
+      "source_feature_type": "inner_rim_contour+cavity_axis",
+      "target_feature_type": "soil_footprint+top_surface",
+      "feature_extractor": "pot_cavity_and_soil_surface_extractor",
+      "solver": "bounded_rigid_yaw_uniform_scale_vertical_offset",
+      "allowed_operations": [
+        "translation",
+        "yaw_rotation",
+        "uniform_scale",
+        "vertical_offset"
+      ],
+      "forbidden_operations": [
+        "boolean_union",
+        "bbox_only"
+      ],
+      "parameters": {
+        "normalized": true,
+        "deterministic_seed": 25025
+      },
+      "thresholds": {
+        "phase1": "defined as placeholders; Phase2/3 resolve per local characteristic length"
+      },
+      "validation_metrics": [
+        "containment_ratio",
+        "minimum_wall_clearance_m",
+        "wall_penetration_ratio",
+        "soil_top_to_rim_offset_m"
+      ],
+      "fallback_order": [
+        "retry_rim_region",
+        "bounded_scale_reduce",
+        "center_offset_search",
+        "vertical_offset",
+        "stop_and_report"
+      ],
+      "provenance": {
+        "created_by": "EXP025 Phase 1",
+        "no_generation_backend": true
+      }
+    },
+    {
+      "interface_id": "soil_to_roots",
+      "source_component": "soil",
+      "target_component": "roots",
+      "semantic_relation": "supports exposed roots",
+      "constraint_family": "support_contact",
+      "source_feature_type": "soil_top_heightfield",
+      "target_feature_type": "root_lower_contact_footprint",
+      "feature_extractor": "support_contact_feature_extractor",
+      "solver": "bounded_rigid_yaw_scale_with_optional_soil_depression",
+      "allowed_operations": [
+        "translation",
+        "yaw_rotation",
+        "bounded_uniform_scale",
+        "local_soil_depression"
+      ],
+      "forbidden_operations": [
+        "global_root_deformation",
+        "global_sdf_union"
+      ],
+      "parameters": {
+        "normalized": true,
+        "deterministic_seed": 25025
+      },
+      "thresholds": {
+        "phase1": "defined as placeholders; Phase2/3 resolve per local characteristic length"
+      },
+      "validation_metrics": [
+        "contact_coverage_ratio",
+        "median_signed_contact_distance_m",
+        "maximum_floating_gap_m",
+        "maximum_embedding_depth_m"
+      ],
+      "fallback_order": [
+        "retry_contact_band",
+        "bounded_yaw_search",
+        "bounded_vertical_offset",
+        "soil_local_depression",
+        "stop_and_report"
+      ],
+      "provenance": {
+        "created_by": "EXP025 Phase 1",
+        "no_generation_backend": true
+      }
+    },
+    {
+      "interface_id": "roots_to_trunk",
+      "source_component": "roots",
+      "target_component": "trunk",
+      "semantic_relation": "growth interface",
+      "constraint_family": "section_set_match",
+      "source_feature_type": "roots_crown_section_set",
+      "target_feature_type": "trunk_lower_section_set",
+      "feature_extractor": "centerline_parallel_transport_section_extractor",
+      "solver": "section_set_alignment_loft_narrow_band",
+      "allowed_operations": [
+        "rigid_transform",
+        "uniform_scale",
+        "short_loft_connector",
+        "owned_narrow_band_deformation"
+      ],
+      "forbidden_operations": [
+        "single_bbox_ring",
+        "convex_hull_ring",
+        "global_boolean_union"
+      ],
+      "parameters": {
+        "normalized": true,
+        "deterministic_seed": 25025
+      },
+      "thresholds": {
+        "phase1": "defined as placeholders; Phase2/3 resolve per local characteristic length"
+      },
+      "validation_metrics": [
+        "mean_ring_error_m",
+        "max_ring_error_m",
+        "tangent_angle_error_deg",
+        "section_pair_confidence",
+        "visible_gap_m"
+      ],
+      "fallback_order": [
+        "retry_section_window",
+        "bounded_threshold_relaxation",
+        "winding_shift_optimization",
+        "rigid_uniform_scale",
+        "short_loft",
+        "narrow_band",
+        "local_implicit_patch_disabled_by_default",
+        "stop_and_report"
+      ],
+      "provenance": {
+        "created_by": "EXP025 Phase 1",
+        "no_generation_backend": true
+      }
+    },
+    {
+      "interface_id": "trunk_to_branches",
+      "source_component": "trunk",
+      "target_component": "branches",
+      "semantic_relation": "branch attachment",
+      "constraint_family": "socket_or_anchor_frame",
+      "source_feature_type": "trunk_upper_socket_or_anchor_frames",
+      "target_feature_type": "branch_base_sections_or_cluster_socket",
+      "feature_extractor": "socket_anchor_extractor",
+      "solver": "anchor_frame_alignment_with_local_collars",
+      "allowed_operations": [
+        "rigid_frame_alignment",
+        "bounded_insertion",
+        "local_collar"
+      ],
+      "forbidden_operations": [
+        "fake_multi_anchor_for_single_unparented_mesh"
+      ],
+      "parameters": {
+        "normalized": true,
+        "deterministic_seed": 25025
+      },
+      "thresholds": {
+        "phase1": "defined as placeholders; Phase2/3 resolve per local characteristic length"
+      },
+      "validation_metrics": [
+        "anchor_error_m",
+        "tangent_error_deg",
+        "base_radius_ratio",
+        "visible_gap_m"
+      ],
+      "fallback_order": [
+        "feature_confidence_retry",
+        "bounded_frame_alignment",
+        "local_connector",
+        "stop_and_report"
+      ],
+      "provenance": {
+        "created_by": "EXP025 Phase 1",
+        "no_generation_backend": true
+      }
+    },
+    {
+      "interface_id": "branches_to_leaves",
+      "source_component": "branches",
+      "target_component": "leaves",
+      "semantic_relation": "foliage attachment",
+      "constraint_family": "point_frame_instancing",
+      "source_feature_type": "branch_surface_point_frames",
+      "target_feature_type": "leaf_or_leaf_cluster_instances",
+      "feature_extractor": "branch_graph_leaf_anchor_extractor",
+      "solver": "point_frame_parented_instancing",
+      "allowed_operations": [
+        "instance_frame_transform",
+        "uniform_scale",
+        "yaw_pitch_roll"
+      ],
+      "forbidden_operations": [
+        "floating_world_space_leaf_cluster"
+      ],
+      "parameters": {
+        "normalized": true,
+        "deterministic_seed": 25025
+      },
+      "thresholds": {
+        "phase1": "defined as placeholders; Phase2/3 resolve per local characteristic length"
+      },
+      "validation_metrics": [
+        "invalid_parent_count",
+        "floating_leaf_count",
+        "anchor_distance_m",
+        "orientation_entropy"
+      ],
+      "fallback_order": [
+        "feature_confidence_retry",
+        "bounded_frame_alignment",
+        "local_connector",
+        "stop_and_report"
+      ],
+      "provenance": {
+        "created_by": "EXP025 Phase 1",
+        "no_generation_backend": true
+      }
+    }
+  ]
+}

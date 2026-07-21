@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heterogeneous-mesh-assembly"
+version = "0.1.0"
+description = "Constraint-based assembly of independently generated 3D components."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "trimesh"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+geometry = ["manifold3d"]
+retrieval = ["bm25s"]
+anthropic = ["anthropic"]
+all = ["pytest", "manifold3d", "bm25s", "anthropic"]
+
+[project.scripts]
+heterogeneous-mesh-health = "hybrid_articraft.repository_health:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-markers"
+pythonpath = ["src"]
+testpaths = ["tests"]
+norecursedirs = [".git", "__pycache__", "outputs", "downloads", "artifacts", "private", "cache", "tmp"]
+markers = [
+  "core: public core tests",
+  "paid_api: requires explicit paid API opt-in",
+]

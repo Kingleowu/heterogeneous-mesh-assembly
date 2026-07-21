@@ -1,0 +1,25 @@
+{
+  "canonical_categories": [
+    "input_failure",
+    "generation_failure",
+    "semantic_failure",
+    "topology_failure",
+    "feature_failure",
+    "constraint_failure",
+    "repair_failure",
+    "validation_failure",
+    "rendering_failure",
+    "export_failure",
+    "success",
+    "partial_success",
+    "blocked",
+    "negative_result"
+  ],
+  "historical_mapping_examples": {
+    "interface_constraint_failure": "constraint_failure",
+    "roots_semantic_failure": "semantic_failure",
+    "roots_generation_budget_exhausted": "negative_result",
+    "hybrid_roots_trunk_interface_success": "success",
+    "constraint_ready_assets_partial": "partial_success"
+  }
+}

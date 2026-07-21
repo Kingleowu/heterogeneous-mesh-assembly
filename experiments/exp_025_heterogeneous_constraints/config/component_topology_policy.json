@@ -1,0 +1,38 @@
+{
+  "classification_values": [
+    "connected_semantic_component",
+    "intentional_hierarchical_multicomponent",
+    "fragmented_invalid",
+    "ambiguous_requires_review"
+  ],
+  "components": {
+    "pot": {
+      "dominant_component_min_ratio": 0.85,
+      "allows_open_cavity": true,
+      "decorative_islands": "forbidden"
+    },
+    "soil": {
+      "dominant_component_min_ratio": 0.9,
+      "floating_islands": "forbidden"
+    },
+    "roots": {
+      "allowed_modes": [
+        "connected_root_crown_system",
+        "crown_plus_parented_lateral_roots"
+      ],
+      "unexplained_fragments": "forbidden"
+    },
+    "trunk": {
+      "dominant_component_min_ratio": 0.9,
+      "tiny_remote_components": "invalid",
+      "severe_fragmentation": "invalid"
+    },
+    "branches": {
+      "multicomponent_allowed_only_with_parent_id_anchor_and_local_transform": true
+    },
+    "leaves": {
+      "multicomponent_expected": true,
+      "each_instance_requires_parent_branch": true
+    }
+  }
+}

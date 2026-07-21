@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-07-21T08:07:49",
+  "scripts": [
+    {
+      "path": "scripts/consolidate_repository.py",
+      "classification": "one_time_private_migration",
+      "exported": false,
+      "reason": "Large private orchestration script rewrites internal handoff/state files and scans private history."
+    },
+    {
+      "path": "scripts/normalize_repository_health.py",
+      "classification": "reusable_internal_tool",
+      "exported": false,
+      "reason": "Useful internally but includes private historical classifications and generated-doc templates."
+    },
+    {
+      "path": "scripts/check_repository_health.py",
+      "classification": "public_maintenance_tool",
+      "exported": true,
+      "reason": "Lightweight public health wrapper with no private history dependency."
+    }
+  ]
+}
